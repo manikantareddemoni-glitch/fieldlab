@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { analyzeVectors, checkField, fetchMeta } from './api/client'
+import { analyzeVectors, analyzeVectorsLocal, checkField, computeFieldLocal, fetchMeta } from './api/client'
 import { AnimatedAmbientBackground, TextbookNoteModal } from './components/MotionPrimitives'
 import Sidebar from './components/Sidebar'
 import TopBar from './components/TopBar'
@@ -44,7 +44,7 @@ export default function App() {
   })
 
   const [fieldModulus, setFieldModulus] = useState(5)
-  const [fieldResult, setFieldResult] = useState(null)
+  const [fieldResult, setFieldResult] = useState(() => computeFieldLocal(5))
 
   const [cipherState, setCipherState] = useState({
     alphabetMode: '29',
@@ -61,7 +61,7 @@ export default function App() {
     vecA: [3, 4, 2],
     vecB: [1, -2, 3],
     visible: ['Vector A', 'Vector B', 'A + B', 'k · A'],
-    analysis: null,
+    analysis: analyzeVectorsLocal([3, 4, 2], [1, -2, 3], 2),
   })
 
   const [activities, setActivities] = useState([])
