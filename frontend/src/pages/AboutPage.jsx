@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, Cpu, Layers, Shield, Users } from 'lucide-react'
 import { SectionHeader, StudentGuideBanner } from '../components/MotionPrimitives'
 
@@ -129,8 +130,15 @@ export default function AboutPage({ meta, teamInfo, studentMode, onNavigate, onO
           Complete 12-Section Syllabus &amp; Feature Mapping
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {topics.map((item) => (
-            <div key={item.feature} className="clean-card rounded-2xl p-5">
+          {topics.map((item, idx) => (
+            <motion.div
+              key={item.feature}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.03 }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className="clean-card rounded-2xl p-5"
+            >
               <span className="text-[11px] font-mono font-semibold theme-text">
                 {item.feature}
               </span>
@@ -138,7 +146,7 @@ export default function AboutPage({ meta, teamInfo, studentMode, onNavigate, onO
               <p className="mt-1.5 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 {item.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

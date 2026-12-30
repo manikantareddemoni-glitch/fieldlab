@@ -411,9 +411,13 @@ export default function CipherPage({
                     {stepsForAnim[playIdx].input_index})
                   </span>
                   <span className="theme-text inline-flex items-center gap-2 font-bold">
-                    <ArrowRight className="w-4 h-4" />
+                    <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity }}>
+                      <ArrowRight className="w-4 h-4" />
+                    </motion.span>
                     {stepsForAnim[playIdx].formula}
-                    <ArrowRight className="w-4 h-4" />
+                    <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity, delay: 0.2 }}>
+                      <ArrowRight className="w-4 h-4" />
+                    </motion.span>
                     <b>'{formatBadge(stepsForAnim[playIdx].output_char)}'</b>
                   </span>
                 </motion.div>

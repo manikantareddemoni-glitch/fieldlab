@@ -2,8 +2,16 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Lightbulb, Sparkles, X } from 'lucide-react'
 
+const FLOATING_GLYPHS = [
+  { text: 'ℤₚ', top: '14%', left: '78%', dur: 11 },
+  { text: 'gcd=1', top: '34%', left: '88%', dur: 14 },
+  { text: 'û = v/‖v‖', top: '62%', left: '82%', dur: 12 },
+  { text: 'cos θ', top: '78%', left: '22%', dur: 13 },
+  { text: 'ℝ³', top: '26%', left: '26%', dur: 15 },
+]
+
 export function AnimatedAmbientBackground() {
-  /* Live floating sky-blue aurora orbs over a fine technical dot-grid */
+  /* Live floating sky-blue aurora orbs + drifting mathematical glyphs over dot-grid */
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
@@ -21,6 +29,22 @@ export function AnimatedAmbientBackground() {
         className="animate-ambient-reverse absolute -bottom-32 left-48 w-[420px] h-[420px] rounded-full blur-3xl opacity-25 dark:opacity-15"
         style={{ background: 'radial-gradient(circle, rgba(14, 165, 233, 0.4) 0%, transparent 70%)' }}
       />
+      {FLOATING_GLYPHS.map((g, idx) => (
+        <motion.span
+          key={g.text}
+          initial={{ opacity: 0 }}
+          animate={{
+            opacity: [0.05, 0.14, 0.05],
+            y: [0, -18, 0],
+            x: [0, idx % 2 === 0 ? 10 : -10, 0],
+          }}
+          transition={{ duration: g.dur, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.9 }}
+          style={{ top: g.top, left: g.left }}
+          className="hidden md:block absolute font-mono font-bold text-2xl text-sky-600 dark:text-sky-400 select-none"
+        >
+          {g.text}
+        </motion.span>
+      ))}
     </div>
   )
 }
@@ -89,6 +113,12 @@ export function SectionHeader({ title, subtitle, noteLabel = 'Textbook Note', on
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           {subtitle}
         </p>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-2.5 h-[2px] w-16 origin-left rounded-full bg-gradient-to-r from-sky-400 to-sky-600"
+        />
       </div>
       {rightContent && <div className="shrink-0">{rightContent}</div>}
     </motion.div>

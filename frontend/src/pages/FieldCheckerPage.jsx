@@ -49,6 +49,18 @@ function ModularInverseRing({ result, darkMode }) {
   return (
     <div className="flex flex-col items-center">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
+        <motion.circle
+          cx={cx}
+          cy={cy}
+          r={radius + 19}
+          fill="none"
+          stroke={darkMode ? 'rgba(56,189,248,0.18)' : 'rgba(14,165,233,0.22)'}
+          strokeWidth="1.25"
+          strokeDasharray="6 8"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+          style={{ originX: `${cx}px`, originY: `${cy}px` }}
+        />
         <circle
           cx={cx}
           cy={cy}
@@ -493,7 +505,14 @@ export default function FieldCheckerPage({
               {/* Crisp 7-row Axioms Checklist (zero orphan 7th card) */}
               <div className="lg:col-span-7 clean-card rounded-2xl divide-y divide-zinc-100 dark:divide-zinc-800/80 overflow-hidden">
                 {result.axioms.map((ax, idx) => (
-                  <div key={ax.name} className="p-4 flex items-start justify-between gap-4">
+                  <motion.div
+                    key={ax.name}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.035 }}
+                    whileHover={{ x: 4 }}
+                    className="p-4 flex items-start justify-between gap-4 transition-transform"
+                  >
                     <div>
                       <div className="font-semibold text-sm text-zinc-950 dark:text-white">
                         {idx + 1}. {ax.name}
@@ -511,7 +530,7 @@ export default function FieldCheckerPage({
                     >
                       {ax.summary}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 

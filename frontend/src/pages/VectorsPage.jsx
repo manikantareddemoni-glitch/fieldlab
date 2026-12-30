@@ -181,8 +181,9 @@ function VectorCanvas({ is3d, vectors, vecA, vecB, angleDeg, showSumParallelogra
         ])
         ctx.save()
         ctx.setLineDash([5, 5])
-        ctx.strokeStyle = 'rgba(5, 150, 105, 0.45)'
-        ctx.lineWidth = 1.5
+        ctx.lineDashOffset = -(performance.now() * 0.018)
+        ctx.strokeStyle = 'rgba(5, 150, 105, 0.55)'
+        ctx.lineWidth = 1.6
         ctx.beginPath()
         ctx.moveTo(pA.x, pA.y)
         ctx.lineTo(pSum.x, pSum.y)
@@ -214,6 +215,15 @@ function VectorCanvas({ is3d, vectors, vecA, vecB, angleDeg, showSumParallelogra
         const cur = animVecsRef.current[item.name] || item.vec
         const tip = proj(cur)
         drawArrow(origin.x, origin.y, tip.x, tip.y, item.color, item.name.startsWith('Unit') ? 2.5 : 3.4, item.name)
+        const pulseR = 5 + 2.2 * Math.sin(performance.now() * 0.005)
+        ctx.save()
+        ctx.beginPath()
+        ctx.arc(tip.x, tip.y, pulseR, 0, Math.PI * 2)
+        ctx.strokeStyle = item.color
+        ctx.globalAlpha = 0.28
+        ctx.lineWidth = 1.5
+        ctx.stroke()
+        ctx.restore()
       }
 
       ctx.beginPath()
