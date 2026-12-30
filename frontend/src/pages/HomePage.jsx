@@ -199,100 +199,100 @@ export default function HomePage({
         <KpiCard label="ABOUT & PRINT PDF" value="11 & 12" icon={FileBarChart2} caption="Architecture & Final Report" delay={0.16} />
       </div>
 
-      {/* Complete 12-Section Directory + Session Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-8 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-            <div>
-              <h2 className="text-base font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                Complete Curriculum Roadmap (12 Sections)
-              </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Sections 1–10 explain &amp; simulate the project • Sections 11–12 cover About Project &amp; Report Print
-              </p>
-            </div>
-            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white dark:bg-[#0e1c2f] border border-sky-200 dark:border-[#1b324e]">
-              {[
-                { id: 'All', label: 'All 12' },
-                { id: 'fields', label: 'Fields & Crypto (1–6)' },
-                { id: 'vectors', label: 'Vectors & ML (7–10)' },
-                { id: 'report', label: 'About & Print (11–12)' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-all ${
-                    filter === tab.id ? 'theme-btn-primary' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+      {/* Full-Width 3x4 Grid for All 12 Sections + Compact Bottom Session & Quick Actions Bar */}
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              Complete Curriculum Roadmap (12 Sections)
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Sections 1–10 explain &amp; simulate the project • Sections 11–12 cover About Project &amp; Report Print
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-            {visibleCards.map((card, idx) => {
-              const Icon = card.icon
-              return (
-                <motion.button
-                  key={card.id}
-                  type="button"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.24, delay: idx * 0.03 }}
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => onNavigate(card.id)}
-                  className="clean-card rounded-xl p-4 text-left flex flex-col justify-between cursor-pointer group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono font-semibold text-zinc-400">
-                        {card.num} • {card.stage}
-                      </span>
-                      <Icon className="w-4 h-4 text-zinc-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 group-hover:scale-110 transition-all" />
-                    </div>
-                    <h3 className="mt-2 font-semibold text-sm text-zinc-950 dark:text-zinc-50">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                      {card.desc}
-                    </p>
-                  </div>
-                  <div className="theme-text mt-3 inline-flex items-center gap-1 text-xs font-semibold">
-                    <span>Open section {card.num}</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </motion.button>
-              )
-            })}
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white dark:bg-[#0e1c2f] border border-sky-200 dark:border-[#1b324e]">
+            {[
+              { id: 'All', label: 'All 12' },
+              { id: 'fields', label: 'Fields & Crypto (1–6)' },
+              { id: 'vectors', label: 'Vectors & ML (7–10)' },
+              { id: 'report', label: 'About & Print (11–12)' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-all ${
+                  filter === tab.id ? 'theme-btn-primary' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="lg:col-span-4 flex flex-col">
-          <div className="flex items-center justify-between mb-3.5">
-            <h2 className="text-base font-bold tracking-tight text-zinc-950 dark:text-zinc-50 flex items-center gap-1.5">
-              <Activity className="theme-text w-4 h-4" />
-              <span>Session Activity</span>
-            </h2>
-            <span className="font-mono text-xs text-zinc-400">{activities.length} ops</span>
-          </div>
-          <div className="clean-card rounded-xl p-4 flex-1 flex flex-col justify-between space-y-3">
-            <div className="space-y-2 overflow-y-auto max-h-[520px]">
-              {activities.length === 0 ? (
-                <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                  Run verifications in <b>2. Field Checker</b>, encrypt text in <b>5. Secret Message Cipher</b>,
-                  or compute vectors in <b>8. Scalars &amp; Vectors 3D Lab</b> to stream live results here.
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {visibleCards.map((card, idx) => {
+            const Icon = card.icon
+            return (
+              <motion.button
+                key={card.id}
+                type="button"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: idx * 0.025 }}
+                whileHover={{ y: -4, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => onNavigate(card.id)}
+                className="clean-card rounded-xl p-4 text-left flex flex-col justify-between cursor-pointer group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono font-semibold text-zinc-400">
+                      {card.num} • {card.stage}
+                    </span>
+                    <Icon className="w-4 h-4 text-zinc-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 group-hover:scale-110 transition-all" />
+                  </div>
+                  <h3 className="mt-2 font-semibold text-sm text-zinc-950 dark:text-zinc-50">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
-              ) : (
-                activities.slice(0, 10).map((item, idx) => (
+                <div className="theme-text mt-3 inline-flex items-center gap-1 text-xs font-semibold">
+                  <span>Open section {card.num}</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </motion.button>
+            )
+          })}
+        </div>
+
+        {/* Balanced Bottom Strip: Session Activity + Final Report Quick Launch */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-8 clean-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold tracking-tight text-zinc-950 dark:text-zinc-50 flex items-center gap-1.5">
+                <Activity className="theme-text w-4 h-4" />
+                <span>Live Session Activity</span>
+              </h2>
+              <span className="font-mono text-xs text-zinc-400">{activities.length} ops logged</span>
+            </div>
+
+            {activities.length === 0 ? (
+              <div className="rounded-xl bg-[#f2f9ff] dark:bg-[#08121e] border border-sky-200/70 dark:border-[#1b324e] p-4 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Run verifications in <b>2. Field Checker</b>, encrypt messages in <b>5. Secret Message Cipher</b>,
+                or test vectors in <b>8. Scalars &amp; Vectors 3D Lab</b> to stream live activity here.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto">
+                {activities.slice(0, 6).map((item, idx) => (
                   <motion.div
                     key={`${item.time}-${item.action}-${idx}`}
                     initial={{ opacity: 0, x: 8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 p-2.5"
+                    className="rounded-lg border border-sky-200/80 dark:border-[#1b324e] bg-[#f2f9ff]/60 dark:bg-[#08121e]/70 p-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-semibold uppercase tracking-wider theme-text">
@@ -300,17 +300,30 @@ export default function HomePage({
                       </span>
                       <span className="font-mono text-[10px] text-zinc-400">{item.time}</span>
                     </div>
-                    <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">
+                    <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5 truncate">
                       {item.action}
                     </div>
                     <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono truncate">
                       {item.detail}
                     </div>
                   </motion.div>
-                ))
-              )}
-            </div>
+                ))}
+              </div>
+            )}
+          </div>
 
+          <div className="lg:col-span-4 clean-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div className="theme-text text-[10px] font-bold uppercase tracking-wider">
+                SECTIONS 11 &amp; 12
+              </div>
+              <h3 className="text-sm font-bold text-zinc-950 dark:text-white mt-0.5">
+                Project Summary &amp; Print Handout
+              </h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                Review architecture or open the printable two-student report for PDF export.
+              </p>
+            </div>
             <div className="space-y-2">
               <motion.button
                 type="button"
